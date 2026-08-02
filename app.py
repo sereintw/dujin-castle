@@ -6,7 +6,7 @@ from flask import Flask, request, make_response
 from openai import OpenAI
 
 # ==================== 配置区 ====================
-os.environ['DEEPSEEK_API_KEY'] = os.environ['DEEPSEEK_API_KEY'] = os.environ.get('DEEPSEEK_API_KEY', '此处仅为占位，请勿填写真实Key')
+os.environ['DEEPSEEK_API_KEY'] = os.environ.get('DEEPSEEK_API_KEY', '此处仅为占位，请勿填写真实Key')
 TOKEN = os.environ.get('TOKEN', 'tangwei_dujin_token')
 
 client = OpenAI(
