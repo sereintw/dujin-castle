@@ -1,5 +1,6 @@
 import os
 import json
+import hashlib
 from flask import Flask, request, make_response
 from openai import OpenAI
 
@@ -18,15 +19,30 @@ app = Flask(__name__)
 
 # 1. 微信验证接口（GET请求）
 @app.route('/wechat', methods=['GET'])
+import hashlib
+
+@app.route('/wechat', methods=['GET'])
 def verify():
     signature = request.args.get('signature', '')
     timestamp = request.args.get('timestamp', '')
     nonce = request.args.get('nonce', '')
     echostr = request.args.get('echostr', '')
     
-    # 为了简单，我们直接返回 echostr，跳过签名验证
-    # 正式上线建议做完整的签名校验
-    return echostr
+    # 1. 将 token、timestamp、nonce 按字典序排序
+    tmp_list = [TOKEN, timestamp, nonce]
+    tmp_list.sort()
+    # 2. 拼接成一个字符串
+    tmp_str = ''.join(tmp_list)
+    # 3. 进行 SHA1 加密
+    sha1 = hashlib.sha1()
+    sha1.update(tmp_str.encode('utf-8'))
+    hashcode = sha1.hexdigest()
+    
+    # 4. 将加密后的字符串与 signature 比较
+    if hashcode == signature:
+        return echostr
+    else:
+        return "signature verification failed"
 
 # 2. 接收消息接口（POST请求）
 @app.route('/wechat', methods=['POST'])
